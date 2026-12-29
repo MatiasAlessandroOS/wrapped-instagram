@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>Mi 2026 en Instagram</title>
+<meta name="claude:search" content="Resumen anual de una cuenta de Instagram en formato historias verticales, al estilo de un wrapped. Se pasa de pantalla tocando o deslizando.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--c:#7c3aed; /* color principal: lo cambia datos.js y el resto sale solo */
+ --fuerte:oklch(from var(--c) clamp(.4,l,.86) c h);--sobre:oklch(from var(--fuerte) clamp(.17,(.68 - l)*1000,1) .01 h);
+ --hondo:oklch(from var(--c) .31 min(c,.12) h);--noche:oklch(from var(--c) .16 min(c,.045) h);
+ --suave:oklch(from var(--c) .84 min(c,.1) h);--claro:oklch(from var(--c) .92 min(c,.035) h);--vivo:oklch(from var(--c) max(l,.62) c h)}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%}
+body{background:oklch(from var(--c) .1 min(c,.03) h);color:var(--claro);font:400 16px/1.35 Archivo,Arial,sans-serif;display:grid;place-items:center;overflow:hidden}
+#marco{position:relative;width:min(100vw,calc(100dvh*9/16));height:min(100dvh,calc(100vw*16/9));container-type:size;overflow:hidden;background:var(--noche)}
+#pista{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#pista::-webkit-scrollbar{display:none}
+section{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;padding:17cqw 7cqw 12cqw;display:flex;flex-direction:column;gap:3.5cqw;font-size:4.7cqw;isolation:isolate}
+h1,h2,.g{font-stretch:125%;font-weight:900;line-height:.98;letter-spacing:-.035em}
+h1{font-size:13.4cqw}h2{font-size:8.6cqw;text-wrap:balance}
+.g{font-size:34cqw;line-height:.82;letter-spacing:-.06em;flex:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+b{font-weight:800}small{font-size:3.5cqw;opacity:.85}.fin{margin-top:auto}
+.fuerte{background:var(--fuerte);color:var(--sobre)}.hondo{background:var(--hondo)}.dato{font-size:6cqw;line-height:1.2;font-weight:600}.noche{background:var(--noche)}
+.clara{background:var(--claro);color:var(--hondo)}
+/* barra de avance y botones */
+#barra{position:absolute;inset:3cqw 4cqw auto;display:flex;gap:1cqw;z-index:3;pointer-events:none}
+#barra i{flex:1;height:.9cqw;border-radius:1cqw;background:currentColor;opacity:.32}
+#barra i.ok{opacity:1}
+#cta{position:absolute;top:6.2cqw;left:7cqw;z-index:3;font-size:3.7cqw;font-weight:700;pointer-events:none}
+.nav{position:absolute;top:12cqw;bottom:0;width:30%;z-index:2;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#ant{left:0}#sig{right:0;width:70%}.nav:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+/* portada */
+.fuerte:has(.mos),.fuerte:has(.sombra){color:#fff}
+.mos{overflow:hidden;position:absolute;inset:0;z-index:-2;display:grid;grid-template-columns:repeat(6,1fr);align-content:start;filter:grayscale(1) contrast(1.15)}
+.mos img{width:100%;aspect-ratio:9/16;object-fit:cover}
+.tinte{position:absolute;inset:0;z-index:-1;background:linear-gradient(color-mix(in oklab,var(--hondo) 85%,transparent),transparent 22%),linear-gradient(color-mix(in oklab,var(--fuerte) 78%,transparent),color-mix(in oklab,var(--fuerte) 58%,transparent) 45%,color-mix(in oklab,var(--hondo) 96%,transparent) 76%)}
+/* reel */
+.foto{position:absolute;inset:0;object-position:top;z-index:-2;width:100%;height:100%;object-fit:cover}
+.sombra{position:absolute;inset:0;z-index:-1;background:linear-gradient(color-mix(in oklab,var(--noche) 80%,transparent),transparent 26%,transparent 40%,color-mix(in oklab,var(--hondo) 96%,transparent) 68%)}
+.cifras{display:flex;gap:5cqw}.cifras b{display:block;white-space:nowrap;font-size:6.6cqw;font-stretch:115%;line-height:1}
+/* listas */
+ol{list-style:none;padding:0;display:grid;gap:3cqw}
+.top li{display:grid;grid-template-columns:auto 14cqw 1fr;gap:3.5cqw;align-items:center}
+.top img{width:14cqw;height:21cqw;object-fit:cover;border-radius:1.6cqw}
+.top strong{font-size:8cqw;font-weight:900;font-stretch:125%}.top b{display:block;line-height:1.15}
+.bar div{display:flex;justify-content:space-between;gap:3cqw;font-weight:700}
+.bar i{display:block;height:6cqw;margin-top:1cqw;background:currentColor;border-radius:0 1.2cqw 1.2cqw 0;transform-origin:left}
+.bar li.si i{background:var(--vivo)}
+#tiras{display:grid;grid-template-columns:repeat(20,1fr);gap:1.1cqw}
+#tiras i{aspect-ratio:9/16;background:#fff;border-radius:.5cqw}
+#meses{flex:1;display:flex;align-items:flex-end;gap:3cqw}
+#meses div{flex:1;text-align:center;font-weight:700;font-size:3.7cqw}
+#meses i{display:block;background:var(--suave);border-radius:1.4cqw 1.4cqw 0 0;margin:1cqw 0;transform-origin:bottom}
+#meses .si i{background:var(--vivo)}
+/* tipo de creador */
+.lupa{width:62cqw;align-self:center;margin:2cqw 0}
+.lupa svg{display:block;width:100%}
+/* match */
+.duo{position:relative;flex:none;height:35cqw;overflow:hidden}.iman img{height:17cqw}.iman{gap:2cqw}.top strong{min-width:7cqw}.comun small{text-align:right}
+.duo span{position:absolute;top:0;width:50cqw;height:35cqw;border-radius:50%;display:grid;align-content:center;font-weight:800;font-size:4cqw}
+.duo span:first-child{left:0;background:var(--fuerte);color:var(--sobre);padding-left:4cqw}
+.duo span:last-child{right:0;background:var(--suave);color:var(--hondo);mix-blend-mode:multiply;text-align:right;padding-right:4cqw}
+.comun{display:grid;gap:2cqw}.comun li{display:grid;grid-template-columns:1fr 14cqw 14cqw;font-weight:700}.comun li span{text-align:right}
+/* plan */
+.plan{gap:4.5cqw}.plan li{padding-top:3cqw;border-top:.6cqw solid currentColor}.plan b{display:block;font-size:6.6cqw;font-stretch:115%;font-weight:900;line-height:1.05;margin-bottom:1cqw}
+/* resumen */
+.res{display:grid;grid-template-columns:1fr 1fr;gap:5cqw 4cqw}.res b{display:block;font-size:9cqw;font-weight:900;font-stretch:115%;letter-spacing:-.04em;line-height:1}
+.res .ancho{grid-column:1/-1}.res .ancho b{font-size:6.8cqw;letter-spacing:-.02em}
+/* entrada */
+@media(prefers-reduced-motion:no-preference){
+ .ve .sube{animation:sube .6s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(var(--d,0)*.12s)}
+ .ve .bar i{animation:anc .8s .3s cubic-bezier(.2,.9,.3,1) both}.ve #meses i{animation:alt .8s .3s cubic-bezier(.2,.9,.3,1) both}
+ .ve #tiras i{animation:pop .3s both;animation-delay:calc(var(--n)*9ms)}
+ .ve .duo span:first-child{animation:izq .8s cubic-bezier(.2,.9,.3,1) both}.ve .duo span:last-child{animation:der .8s cubic-bezier(.2,.9,.3,1) both}
+}
+@keyframes sube{from{opacity:0;transform:translateY(7cqw)}}@keyframes anc{from{transform:scaleX(0)}}@keyframes alt{from{transform:scaleY(0)}}
+@keyframes pop{from{opacity:0;transform:scale(.3)}}@keyframes izq{from{transform:translateX(-40cqw)}}@keyframes der{from{transform:translateX(40cqw)}}
+.res p:not(.ancho) b{white-space:nowrap}
+</style>
+</head>
+<body>
+<main id="marco">
+ <div id="barra"></div><div id="cta"></div>
+ <div id="pista" tabindex="-1"></div>
+ <button class="nav" id="ant" aria-label="Anterior"></button><button class="nav" id="sig" aria-label="Siguiente"></button>
+</main>
+<script src="datos.js"></script>
+<script>
+{
+const W=window.W,$=s=>document.querySelector(s);
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const n=x=>String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const MES='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' ');
+const may=s=>s[0].toUpperCase()+s.slice(1),pl=(x,a,b)=>`${n(x)} ${x===1?a:b}`;
+/* cifra corta para huecos pequeños: 330 mil, 1,2 M */
+const k=x=>x<1e5?n(x):x<1e6?Math.round(x/1e3)+' mil':(x/1e6).toFixed(1).replace('.',',').replace(',0','')+' M';
+const ancho=x=>[...n(x)].reduce((a,c)=>a+(c==='.'?.34:.8),0);
+const cabe=(t,max,w)=>`font-size:${Math.min(max,w/(t.length*.72)).toFixed(1)}cqw`;
+const suma=(l,k)=>l.reduce((a,r)=>a+(r[k]||0),0),pct=(a,b)=>b?Math.round(100*a/b):0;
+const dia=d=>`${d.getDate()} de ${MES[d.getMonth()]}`;
+if(W.color)document.documentElement.style.setProperty('--c',W.color);
+
+/* ---- cuentas: todas las cifras salen de aquí ---- */
+const F=W.fichas||{};
+const R=W.reels.map(r=>({...r,d:new Date(r.fecha)})).filter(r=>r.d.getFullYear()===W.anio).sort((a,b)=>a.d-b.d)
+ .map(r=>({...r,nombre:F[r.id]?.nombre||`Reel del ${dia(r.d)}`,tema:F[r.id]?.tema}));
+const porV=[...R].sort((a,b)=>b.vistas-a.vistas),T=porV[0],vistas=suma(R,'vistas');
+const orden=R.map(r=>r.vistas).sort((a,b)=>a-b),mediana=Math.round((orden[(R.length-1)>>1]+orden[R.length>>1])/2);
+const med=R.filter(r=>Number.isFinite(r.seguidores)),todos=med.length===R.length,seg=suma(med,'seguidores');
+const porS=[...med].sort((a,b)=>b.seguidores-a.seguidores||b.vistas-a.vistas),imanes=porS.filter(r=>r.seguidores>0).slice(0,3);
+const dias={},meses=Array(12).fill(0);R.forEach(r=>{dias[r.d.toDateString()]=(dias[r.d.toDateString()]||0)+1;meses[r.d.getMonth()]++});
+const nDias=Object.keys(dias).length,[recD,recN]=Object.entries(dias).sort((a,b)=>b[1]-a[1])[0];
+const m0=meses.findIndex(x=>x),m1=11-[...meses].reverse().findIndex(x=>x),maxM=Math.max(...meses),mTop=meses.indexOf(maxM);
+const temas=Object.values(R.reduce((a,r)=>{if(r.tema){const t=a[r.tema]??={n:r.tema,l:[]};t.l.push(r)}return a},{}))
+ .map(t=>({...t,med:t.l.filter(r=>Number.isFinite(r.seguidores))})).map(t=>({...t,seg:suma(t.med,'seguidores')})).sort((a,b)=>b.l.length-a.l.length);
+const tasa=t=>t.med.length?t.seg/t.med.length:0;
+const temaTop=temas.filter(t=>t.med.length>=3&&t.seg>0).sort((a,b)=>tasa(b)-tasa(a))[0];
+/* ---- piezas ---- */
+const g=(x,max=34)=>`<span class="g" style="font-size:${Math.min(max,86/ancho(x)).toFixed(1)}cqw" data-n="${x}">${n(x)}</span>`;
+const foto=(r,c='')=>`<img ${c} src="img/${e(r.id)}.jpg" alt="Portada del reel ${e(r.nombre)}">`;
+const fila=(r,num,sub,d=0)=>`<li class="sube" style="--d:${d}"><strong>${num}</strong>${foto(r)}<div><b>${e(r.nombre)}</b>${sub?`<small>${sub}</small>`:''}</div></li>`;
+const nota=todos?'':`<small>Seguidores medidos en ${med.length} de mis ${R.length} reels.</small>`;
+const ICONO={
+ detective:'<path d="M128 128l54 54" stroke="var(--noche)" stroke-width="22" stroke-linecap="round"/><circle cx="82" cy="82" r="70" fill="var(--noche)"/><circle cx="82" cy="82" r="58" fill="var(--claro)"/><path d="M70 56v52l44-26z" fill="var(--hondo)"/><path d="M36 74a48 48 0 0 1 30-37" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>',
+ maestro:'<path d="M56 140l-18 46M144 140l18 46" stroke="var(--noche)" stroke-width="12" stroke-linecap="round"/><rect x="14" y="24" width="172" height="122" rx="10" fill="var(--noche)"/><rect x="26" y="36" width="148" height="98" rx="4" fill="var(--claro)"/><path d="M44 112l30-30 24 18 50-46" fill="none" stroke="var(--hondo)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>',
+ narrador:'<path d="M100 48C74 26 40 24 12 32v126c28-8 62-6 88 16 26-22 60-24 88-16V32c-28-8-62-6-88 16z" fill="var(--noche)"/><path d="M92 56C72 42 48 38 24 42v102c24-4 48 0 68 12zM108 56c20-14 44-18 68-14v102c-24-4-48 0-68 12z" fill="var(--claro)"/><path d="M40 66q22-2 38 8M40 90q22-2 38 8M122 74q16-10 38-8M122 98q16-10 38-8" stroke="var(--hondo)" stroke-width="7" fill="none" stroke-linecap="round"/>',
+ motivador:'<circle cx="100" cy="100" r="86" fill="var(--noche)"/><path d="M112 26L52 112h40l-10 62 64-92h-42z" fill="var(--claro)"/>',
+ comico:'<circle cx="100" cy="100" r="86" fill="var(--noche)"/><circle cx="100" cy="100" r="73" fill="var(--claro)"/><path d="M58 82q12-16 24 0M118 82q12-16 24 0" stroke="var(--hondo)" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M52 108h96a48 48 0 0 1-96 0z" fill="var(--hondo)"/>',
+ cronista:'<path d="M66 52l12-22h44l12 22z" fill="var(--noche)"/><rect x="12" y="48" width="176" height="122" rx="18" fill="var(--noche)"/><circle cx="100" cy="109" r="46" fill="var(--claro)"/><circle cx="100" cy="109" r="29" fill="var(--hondo)"/><circle cx="90" cy="99" r="9" fill="#fff"/><circle cx="162" cy="72" r="8" fill="var(--claro)"/>'};
+
+/* ---- pantallas: cada una sale solo si hay datos para ella ---- */
+const P=[],pon=(si,c,h)=>{if(si)P.push([c,h()])};
+const port=W.portadas?.length?W.portadas:porV.slice(0,5).map(r=>r.id);
+pon(1,'fuerte',()=>`<div class="mos">${Array.from({length:36},(_,i)=>`<img src="img/${e(port[i%port.length])}.jpg" alt="">`).join('')}</div><div class="tinte"></div><div class="fin"></div><h1 class="sube">Mi ${W.anio} en Instagram</h1><p class="sube" style="--d:2"><b>Del ${dia(R[0].d)} al ${dia(new Date(W.corte+'T12:00'))}.</b> Cada cuadro de fondo es un reel que subí.</p>`);
+pon(1,'hondo',()=>{const c=Math.max(10,Math.ceil(Math.sqrt(R.length*1.95)));return`<h2 class="sube">Este año publiqué</h2><p class="sube" style="--d:1">${g(R.length)}</p><h2 class="sube" style="--d:2">reels</h2><div id="tiras" class="fin" style="grid-template-columns:repeat(${c},1fr);gap:${(20/c).toFixed(2)}cqw">${R.map((_,i)=>`<i style="--n:${Math.round(i*140/R.length)}"></i>`).join('')}</div><p>Los subí en <b>${pl(nDias,'día distinto','días distintos')}</b>.</p>`});
+pon(m1>m0,'noche',()=>`<h2 class="sube">${may(MES[mTop])} fue mi mes</h2><p class="sube" style="--d:1">${pl(maxM,'reel','reels')} en un mes.${recN>1?` El ${dia(new Date(recD))} subí <b>${recN} en un solo día</b>.`:''}</p><div id="meses" style="gap:${m1-m0>6?1.2:3}cqw">${meses.slice(m0,m1+1).map((x,i)=>`<div class="${i+m0===mTop?'si':''}">${x}<i style="height:${(x/maxM*78).toFixed(1)}cqw"></i>${MES[i+m0].slice(0,3)}</div>`).join('')}</div>`);
+pon(1,'fuerte',()=>`<h2 class="sube">Y esos reels se vieron</h2><p class="sube" style="--d:1">${g(vistas)}</p><h2 class="sube" style="--d:2">veces</h2>${R.length>=25?`<p class="fin sube dato" style="--d:4">10 reels trajeron el ${pct(suma(porV.slice(0,10),'vistas'),vistas)} % de las visitas. Los otros ${R.length-10} se repartieron el resto.</p>`:''}`);
+pon(1,'hondo',()=>`${foto(T,'class="foto"')}<div class="sombra"></div><div class="fin"></div><p class="sube"><b>Mi reel del año</b></p><h2 class="sube" style="--d:1">${e(T.nombre)}</h2><div class="cifras sube" style="--d:2"><span><b>${k(T.vistas)}</b>visitas</span>${T.guardados!=null?`<span><b>${k(T.guardados)}</b>guardados</span>`:''}<span><b>${k(T.likes)}</b>me gusta</span></div>${T.vistas>=2*mediana?`<p class="sube" style="--d:3">Un reel mío normal hace ${n(mediana)}. Este hizo ${Math.round(T.vistas/mediana)} veces eso.</p>`:''}`);
+pon(Number.isFinite(T.seguidores),'clara',()=>{const o=porS.find(r=>r!==T&&r.vistas<T.vistas&&r.seguidores>T.seguidores);return`<h2 class="sube">¿Y cuántos seguidores trajo ese reel?</h2><p class="sube" style="--d:5;margin:auto 0">${g(T.seguidores,84)}</p><p class="sube dato" style="--d:9">${o?`Otro reel mío, con ${n(o.vistas)} visitas, trajo ${n(o.seguidores)}. Las visitas no son seguidores.`:'Ningún otro reel mío con menos visitas trajo más.'}</p>`});
+pon(R.length>=5,'noche',()=>`<h2 class="sube">Mi top 5 de reels</h2><ol class="top fin">${porV.slice(0,5).map((r,i)=>fila(r,i+1,`${n(r.vistas)} visitas`,5-i)).join('')}</ol>`);
+pon(imanes.length,'clara',()=>`<h2 class="sube">Mis reels trajeron</h2><p class="sube" style="--d:1">${g(seg)}</p><h2 class="sube" style="--d:2">${seg===1?'seguidor nuevo':'seguidores nuevos'}</h2><p>${imanes.length===3&&med.length>=10?`${suma(imanes,'seguidores')} llegaron por solo 3 reels. `:''}${pl(med.filter(r=>!r.seguidores).length,'reel no trajo','reels no trajeron')} a nadie.</p>${nota}<ol class="top iman fin">${imanes.map((r,i)=>fila(r,'+'+n(r.seguidores),'',3+i)).join('')}</ol>`);
+pon(temas.length>1,'hondo',()=>`<h2 class="sube">De lo que más hablé</h2><ol class="bar">${temas.slice(0,5).map(t=>`<li class="${t===temaTop?'si':''}"><div><span>${e(t.n)}</span><span>${t.l.length}</span></div><i style="width:${Math.max(3,t.l.length/temas[0].l.length*100)}%"></i></li>`).join('')}</ol>${temaTop?`<h2 class="fin sube" style="--d:4;font-size:7cqw">Mira la barra de color: ${pl(temaTop.l.length,'reel','reels')} de «${e(temaTop.n)}» ${temaTop.l.length===1?'trajo':'trajeron'} ${pl(temaTop.seg,'seguidor','seguidores')}.</h2>${temaTop!==temas[0]?`<p>Los ${temas[0].l.length} de «${e(temas[0].n)}» trajeron ${n(temas[0].seg)}.</p>`:''}`:''}`);
+pon(W.tipo,'fuerte',()=>{const t=temas.find(t=>t.n===W.tipo.tema);return`<p class="sube"><b>Mi tipo de creador</b></p><h1 class="sube" style="--d:1">${e(W.tipo.nombre)}</h1><div class="lupa sube" style="--d:2"><svg viewBox="0 0 200 200" aria-hidden="true">${ICONO[W.tipo.icono]||ICONO.cronista}</svg></div><p class="fin sube dato" style="--d:3">${e(W.tipo.frase)}${t?` Son el ${pct(t.l.length,R.length)} % de mis reels${todos&&seg?` y trajeron el ${pct(t.seg,seg)} % de mis seguidores`:''}.`:''}</p>`});
+/* match: cuánto se parece el reparto de temas; la web calcula el % y ordena */
+const con=R.filter(r=>r.tema).length,G=con&&temas.length>1?(W.match||[]).map(m=>{const tot=Object.values(m.temas).reduce((a,b)=>a+b,0);
+ const f=[...new Set([...temas.map(t=>t.n),...Object.keys(m.temas)])].map(k=>({k,yo:100*(temas.find(t=>t.n===k)?.l.length||0)/con,el:100*(m.temas[k]||0)/tot}));
+ return{u:m.usuario,tot,f,p:Math.round(f.reduce((a,x)=>a+Math.min(x.yo,x.el),0))}}).sort((a,b)=>b.p-a.p):[],M=G[0];
+pon(M,'clara',()=>`<h2 class="sube">Mi alma gemela creadora</h2><div class="duo"><span>Yo</span><span>Match</span></div><p class="sube" style="--d:3">${g(M.p,22)}<span class="g" style="font-size:22cqw"> %</span></p><p style="${cabe('@'+M.u,6.4,84)};font-weight:800">@${e(M.u)}</p><p>${G.length>1?`De los ${G.length} creadores que sigo y comparé, es quien más se parece a mí en temas.`:'Es quien más se parece a mí en temas de la gente que sigo.'}</p><ol class="comun fin"><li><small></small><small>Yo</small><small>Match</small></li>${[...M.f].sort((a,b)=>Math.min(b.yo,b.el)-Math.min(a.yo,a.el)).slice(0,3).map(x=>`<li>${e(x.k)}<span>${Math.round(x.yo)} %</span><span>${Math.round(x.el)} %</span></li>`).join('')}</ol>${G.length>1?`<small>Después: ${G.slice(1,3).map(x=>`@${e(x.u)} (${x.p} %)`).join(' y ')}.</small>`:''}`);
+pon(W.plan?.length,'noche',()=>`<h2 class="sube">Lo que haré en ${W.anio+1}</h2><ol class="plan fin">${W.plan.slice(0,3).map((p,i)=>`<li class="sube" style="--d:${i+1}"><b>${e(p.titulo)}</b>${e(p.porque)}</li>`).join('')}</ol>`);
+pon(1,'fuerte',()=>`<h2 class="sube">Mi ${W.anio} en una pantalla</h2><div class="res fin sube" style="--d:1"><p><b>${n(R.length)}</b>reels</p><p><b>${k(vistas)}</b>visitas</p>${med.length?`<p><b>${k(seg)}</b>seguidores nuevos</p>`:''}<p><b>${k(suma(R,'likes'))}</b>me gusta</p><p class="ancho">Reel del año<b>${e(T.nombre)}</b></p>${W.tipo?`<p class="ancho">Tipo de creador<b>${e(W.tipo.nombre)}</b></p>`:''}${M?`<p class="ancho">Alma gemela<b style="${cabe('@'+M.u,6.8,84)}">@${e(M.u)}</b></p>`:''}</div><p class="fin"><b>@${e(W.usuario)}</b></p>${W.credito===false?'':'<small>Hecho con la skill gratis de @alessandro_os_</small>'}`);
+const pista=$('#pista');
+pista.innerHTML=P.map(([c,h])=>`<section class="${c}">${h}</section>`).join('');
+$('#barra').innerHTML=P.map(()=>'<i></i>').join('');$('#cta').textContent='@'+W.usuario;
+const S=[...pista.children],B=[...$('#barra').children],quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let act=-1;
+function entra(i){
+ if(i===act)return;act=i;
+ S.forEach((s,j)=>s.classList.toggle('ve',j===i));B.forEach((b,j)=>b.classList.toggle('ok',j<=i));
+ $('#barra').style.color=$('#cta').style.color=getComputedStyle(S[i]).color;
+ if(quieto)return;
+ S[i].querySelectorAll('[data-n]').forEach(x=>{const f=+x.dataset.n,t0=performance.now();
+  const paso=t=>{const k=Math.min(1,Math.max(0,(t-t0)/1400)),v=act===i?Math.round(f*(1-(1-k)**4)):f;x.textContent=n(v);if(k<1&&act===i)requestAnimationFrame(paso)};requestAnimationFrame(paso);
+  setTimeout(()=>{x.textContent=n(f)},1600)});
+}
+const ir=i=>{i=Math.max(0,Math.min(P.length-1,i));pista.scrollTo({left:i*pista.clientWidth,behavior:'instant'});entra(i)};
+pista.addEventListener('scroll',()=>{const p=pista.scrollLeft/pista.clientWidth;if(Math.abs(p-Math.round(p))<.08)entra(Math.round(p))});
+$('#sig').onclick=()=>ir(act===P.length-1?0:act+1);$('#ant').onclick=()=>ir(act-1);
+addEventListener('keydown',k=>{if(k.key==='ArrowRight'){k.preventDefault();ir(act+1)}if(k.key==='ArrowLeft'){k.preventDefault();ir(act-1)}});
+const ro=new ResizeObserver(()=>pista.scrollTo({left:act*pista.clientWidth,behavior:'instant'}));
+/* deslizar sobre los botones */
+let x0=null;$('#marco').addEventListener('touchstart',t=>x0=t.touches[0].clientX,{passive:true});
+let desl=false;$('#marco').addEventListener('touchend',t=>{const d=t.changedTouches[0].clientX-x0;if(Math.abs(d)>45){desl=true;ir(act+(d<0?1:-1));setTimeout(()=>desl=false,400)}},{passive:true});
+$('#marco').addEventListener('click',c=>{if(desl){c.stopPropagation();c.preventDefault()}},true);
+entra(0);ro.observe(pista);
+}
+</script>
+</body>
+</html>
