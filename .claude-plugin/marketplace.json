@@ -1,0 +1,13 @@
+{
+  "name": "wrapped-instagram",
+  "owner": {
+    "name": "Matías Alessandro"
+  },
+  "plugins": [
+    {
+      "name": "wrapped-instagram",
+      "source": "./",
+      "description": "Crea tu Wrapped de Instagram con tus propios datos."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "wrapped-instagram",
+  "version": "1.0.0",
+  "description": "Crea tu Wrapped de Instagram con tus propios datos.",
+  "author": {
+    "name": "Matías Alessandro"
+  },
+  "license": "MIT"
+}
